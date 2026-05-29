@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="现场验票" />
+  <title>现场验票系统</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top-card">
+      <div>
+        <p class="eyebrow">Ticket Check</p>
+        <h1>现场验票系统</h1>
+        <p class="desc">支持手机使用、搜索验票、本地保存、导入导出。</p>
+      </div>
+      <div class="stats">
+        <div>
+          <strong id="checkedCount">0</strong>
+          <span>已验票</span>
+        </div>
+        <div>
+          <strong id="totalCount">0</strong>
+          <span>总人数</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="progress-row">
+        <span id="progressText">验票进度：0%</span>
+        <span id="remainText">剩余：0 人</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progressFill"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="input-grid">
+        <input id="nameInput" type="text" placeholder="新增姓名 / 昵称" autocomplete="off" />
+        <input id="phoneInput" type="tel" placeholder="新增手机号" autocomplete="off" />
+        <button id="addBtn" class="primary-btn">添加名单</button>
+      </div>
+    </section>
+
+    <section class="panel sticky-search">
+      <input id="searchInput" type="search" placeholder="搜索姓名或手机号，现场直接搜" autocomplete="off" />
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="unchecked">未验</button>
+        <button class="filter-btn" data-filter="checked">已验</button>
+      </div>
+    </section>
+
+    <main id="list" class="list"></main>
+
+    <section class="panel tools">
+      <button id="exportBtn">导出名单</button>
+      <button id="importBtn">导入名单</button>
+      <button id="clearCheckedBtn">清空验票状态</button>
+      <button id="resetBtn" class="danger">恢复初始名单</button>
+      <input id="fileInput" type="file" accept=".json,application/json" hidden />
+    </section>
+
+    <footer>
+      <p>数据保存在当前手机浏览器里。换手机使用时，请先导出名单，再到新手机导入。</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
